@@ -12,6 +12,7 @@ SEOsorted.ai researches, writes, publishes and measures SEO content for a websit
 Call `get_site_overview`. If the tool is missing or returns an auth error:
 
 - Claude Code: run `/mcp`, select **seosorted**, and authenticate. A browser window opens on seosorted.ai; the user signs in and picks **one workspace** (one website). Every tool then works on that workspace.
+- ChatGPT: open the SEOsorted plugin's settings and connect it. The same seosorted.ai sign-in and workspace choice follow.
 - No account yet: send the user to https://seosorted.ai to create one. Onboarding (website, business, competitors) is what makes everything downstream good — do not skip it.
 - Headless/CI: a workspace API key (`sk_ss_live_…`, created in Settings → API keys) can be sent as `Authorization: Bearer <key>`.
 

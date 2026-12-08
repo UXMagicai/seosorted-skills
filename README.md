@@ -143,3 +143,13 @@ Each skill is `skills/<name>/SKILL.md` (kept under ~5k tokens) with optional `re
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## ChatGPT plugin package
+
+`chatgpt/` holds the manifest (`plugin.json`), the MCP sign-in config (`mcp.json`) and the icons for the ChatGPT plugin directory. Build the upload ZIP with:
+
+```bash
+node scripts/build-chatgpt.mjs   # → dist/seosorted-chatgpt.zip
+```
+
+Upload it at https://platform.openai.com/plugins. Bump `version` in `chatgpt/plugin.json` for every new upload.

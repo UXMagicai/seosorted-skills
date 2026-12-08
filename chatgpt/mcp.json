@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "seosorted": {
+      "type": "streamable-http",
+      "url": "https://seosorted.ai/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://seosorted.ai/oauth/authorize",
+            "tokenUrl": "https://seosorted.ai/api/oauth/token",
+            "registrationUrl": "https://seosorted.ai/api/oauth/register",
+            "defaultScopes": ["workspace"],
+            "client": { "mode": "dcr" }
+          }
+        }
+      }
+    }
+  }
+}
