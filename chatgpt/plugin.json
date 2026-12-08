@@ -65,31 +65,31 @@
             {
               "description": "Read the connected workspace's overview.",
               "prompt": "Give me an overview of my site's SEO setup and what I should do next.",
-              "tools_triggered": ["get_site_overview"],
+              "tools_triggered": "get_site_overview",
               "expected_behavior": "Calls get_site_overview once and summarises the site profile, connected integrations, article and keyword counts, latest audit score and remaining monthly allowance, then suggests next steps."
             },
             {
               "description": "Keyword research for a seed term.",
               "prompt": "Find keyword ideas for \"project management software\" with search volume and difficulty.",
-              "tools_triggered": ["research_keywords"],
+              "tools_triggered": "research_keywords",
               "expected_behavior": "Calls research_keywords with operation ideas and returns a list of related keywords with monthly volume, difficulty, CPC and intent."
             },
             {
               "description": "Live Google results for a keyword.",
               "prompt": "Show me the current top 10 Google results in the US for \"best crm for startups\".",
-              "tools_triggered": ["check_google_results"],
+              "tools_triggered": "check_google_results",
               "expected_behavior": "Calls check_google_results with operation results and lists the top 10 organic results with position, title and URL, plus the search features present."
             },
             {
               "description": "On-page audit of a public URL.",
               "prompt": "Audit the on-page SEO of https://seosorted.ai and list the issues.",
-              "tools_triggered": ["audit_any_page"],
+              "tools_triggered": "audit_any_page",
               "expected_behavior": "Calls audit_any_page with operation audit and reports title, meta description, headings, word count, structured data and the issues found with a fix for each."
             },
             {
               "description": "Create a draft article, a write action inside the workspace.",
               "prompt": "Create a draft article for the keyword \"how to write a blog post\" and then show me my drafts.",
-              "tools_triggered": ["manage_articles"],
+              "tools_triggered": "manage_articles",
               "expected_behavior": "After the user confirms the write, calls manage_articles with operation create_draft, then with operation list, and shows the new draft in the list. Nothing is published."
             }
           ],
