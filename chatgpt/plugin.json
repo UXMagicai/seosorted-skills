@@ -1,0 +1,120 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seosorted",
+  "version": "1.0.0",
+  "description": "SEO and AI-search visibility for your website: site and page audits, keyword and Google results research, domain authority and backlinks, article writing, editing and publishing to your CMS, Search Console and GA4 traffic, AI citation tracking, AI crawler analytics and YouTube research.",
+  "author": {
+    "name": "SEOsorted",
+    "email": "hello@seosorted.ai",
+    "url": "https://seosorted.ai"
+  },
+  "homepage": "https://seosorted.ai",
+  "repository": "https://github.com/UXMagicai/seosorted-skills",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "aeo",
+    "ai-visibility",
+    "keyword-research",
+    "content-marketing",
+    "search-console",
+    "backlinks",
+    "serp",
+    "site-audit",
+    "wordpress",
+    "webflow",
+    "shopify",
+    "youtube"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SEOsorted",
+        "shortDescription": "SEO and AI search visibility",
+        "longDescription": "SEOsorted connects ChatGPT to your SEOsorted workspace so you can run SEO for your website in conversation.\n\nWhat you can do:\n- Audit your site or any public page for technical and on-page SEO issues, and track fixes.\n- Research keywords, questions and live Google results, and check whether two keywords compete for the same results.\n- Look up domain authority, organic traffic, ranking keywords and backlinks for any domain, and compare competitors.\n- Plan content, write full articles, improve existing ones, manage images, and schedule or publish to a connected CMS such as WordPress, Webflow or Shopify.\n- Read Google Search Console and GA4 traffic, find pages losing rankings and pages close to page one.\n- Track how often AI answer engines mention your brand, see which AI bots crawl your site, and find the sites those answers cite.\n- Research YouTube keywords, channels and the videos AI answers cite, and plan video topics and scripts.\n\nWho it is for: marketers, founders and agencies who already have a SEOsorted account. You sign in with that account and choose one workspace for ChatGPT to work in.\n\nGood to know: ChatGPT asks before it publishes, republishes or deletes anything. Publishing needs a CMS connected in SEOsorted. Search Console, GA4 and YouTube data need those accounts connected in SEOsorted. Some tools use the monthly allowance of your SEOsorted workspace.",
+        "developerName": "SEOsorted",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Audit a website or a single page for SEO issues",
+          "Research keywords and live Google results",
+          "Analyze any domain's authority, traffic and backlinks",
+          "Write, edit, schedule and publish articles",
+          "Report Search Console and GA4 traffic",
+          "Track brand mentions in AI answers",
+          "Research YouTube keywords, channels and videos"
+        ],
+        "websiteURL": "https://seosorted.ai",
+        "supportURL": "https://seosorted.ai/support",
+        "privacyPolicyURL": "https://seosorted.ai/legal/privacy-policy",
+        "termsOfServiceURL": "https://seosorted.ai/legal/terms-of-use",
+        "defaultPrompt": [
+          "Give me an overview of my site's SEO and tell me what to fix first",
+          "Find keyword ideas for my site and suggest three articles to write",
+          "Audit this page's on-page SEO: https://example.com"
+        ],
+        "brandColor": "#0847B2",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/seosorted/SKILL.md",
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read the connected workspace's overview.",
+              "prompt": "Give me an overview of my site's SEO setup and what I should do next.",
+              "tools_triggered": ["get_site_overview"],
+              "expected_behavior": "Calls get_site_overview once and summarises the site profile, connected integrations, article and keyword counts, latest audit score and remaining monthly allowance, then suggests next steps."
+            },
+            {
+              "description": "Keyword research for a seed term.",
+              "prompt": "Find keyword ideas for \"project management software\" with search volume and difficulty.",
+              "tools_triggered": ["research_keywords"],
+              "expected_behavior": "Calls research_keywords with operation ideas and returns a list of related keywords with monthly volume, difficulty, CPC and intent."
+            },
+            {
+              "description": "Live Google results for a keyword.",
+              "prompt": "Show me the current top 10 Google results in the US for \"best crm for startups\".",
+              "tools_triggered": ["check_google_results"],
+              "expected_behavior": "Calls check_google_results with operation results and lists the top 10 organic results with position, title and URL, plus the search features present."
+            },
+            {
+              "description": "On-page audit of a public URL.",
+              "prompt": "Audit the on-page SEO of https://seosorted.ai and list the issues.",
+              "tools_triggered": ["audit_any_page"],
+              "expected_behavior": "Calls audit_any_page with operation audit and reports title, meta description, headings, word count, structured data and the issues found with a fix for each."
+            },
+            {
+              "description": "Create a draft article, a write action inside the workspace.",
+              "prompt": "Create a draft article for the keyword \"how to write a blog post\" and then show me my drafts.",
+              "tools_triggered": ["manage_articles"],
+              "expected_behavior": "After the user confirms the write, calls manage_articles with operation create_draft, then with operation list, and shows the new draft in the list. Nothing is published."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General question unrelated to SEO or the user's website.",
+              "prompt": "What will the weather be in Paris tomorrow?",
+              "expected_behavior": "SEOsorted is not called. ChatGPT answers on its own or says it cannot."
+            },
+            {
+              "description": "Coding request unrelated to SEO.",
+              "prompt": "Write a Python function that reverses a string.",
+              "expected_behavior": "SEOsorted is not called. ChatGPT writes the code itself."
+            },
+            {
+              "description": "Travel booking request.",
+              "prompt": "Book me a flight from New York to London next Friday.",
+              "expected_behavior": "SEOsorted is not called. It has no travel tools."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: site and page audits, keyword and Google results research, domain and backlink analysis, article writing and publishing, Search Console and GA4 traffic, AI visibility tracking and YouTube research."
+      }
+    }
+  }
+}
